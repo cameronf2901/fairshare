@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* "Fresh air" theme tokens: paper white, ink black and greens. Keep in sync with src/theme/tokens.ts */
+@theme {
+  --color-paper: #F3F5F0;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F7F8F5;
+  --color-line: rgb(11 16 13 / 0.08);
+  --color-ink: #0B100D;
+  --color-ink-2: #161E19;
+  --color-ink-3: #222C26;
+  --color-muted: #66716A;
+  --color-faint: #9AA49E;
+  --color-green: #17B26A;
+  --color-green-700: #0A7D47;
+  --color-forest: #0E4D33;
+  --color-mint: #E3F6EA;
+  --color-volt: #C6F36B;
+  --color-amber: #F5A524;
+  --color-danger: #E5484D;
+  --color-danger-soft: #FCE8E8;
+  --color-danger-ink: #B42318;
+  /* Panic / ask-for-help: white button with warm red text and border; pastel red on hover. */
+  --color-alert: #F25C45;
+  --color-alert-soft: #FDE9E5;
+  --color-alert-pastel: #FDE2DC;
+  --color-mint-mid: #86D6B2;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-panel: 22px;
+  --radius-card: 16px;
+  --shadow-soft: 0 1px 2px rgb(11 16 13 / 4%), 0 18px 48px -12px rgb(11 16 13 / 18%);
+  --shadow-float: 0 1px 1px rgb(11 16 13 / 4%), 0 8px 24px -6px rgb(11 16 13 / 18%);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body { background: var(--color-paper); color: var(--color-ink); }
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { color: var(--color-ink); letter-spacing: -0.03em; }
+::selection { background: var(--color-volt); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-green); outline-offset: 2px; border-radius: 10px; }
+
+@utility card { @apply bg-surface rounded-[22px] border border-black/[0.06] shadow-soft; }
+@utility card-ink { @apply bg-ink text-white rounded-[22px] shadow-[0_24px_60px_-12px_rgb(0_0_0/0.45)]; }
+@utility glass { @apply bg-white/85 border border-black/[0.07] shadow-soft backdrop-blur-xl backdrop-saturate-150; }
+@utility eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.08em]; }
+@utility numeral { font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.03em; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-full font-semibold text-[15px] transition duration-200 active:translate-y-px disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer select-none; }
+@utility btn-primary { @apply btn bg-ink text-white hover:bg-ink-3; }
+@utility btn-volt { @apply btn bg-volt text-ink hover:brightness-105; }
+@utility btn-secondary { @apply btn bg-surface text-ink border border-black/10 shadow-float hover:bg-surface-alt; }
+@utility btn-ghost { @apply btn text-ink hover:bg-black/5; }
+@utility btn-alert { @apply btn bg-white text-danger-ink border-[1.5px] border-alert/45 shadow-[0_6px_18px_-8px_rgb(242_92_69/0.55)] hover:bg-alert-pastel hover:border-alert; }
+@utility btn-danger { @apply btn bg-danger text-white hover:brightness-110; }
+@utility input { @apply w-full min-h-11 px-3.5 rounded-xl border border-black/10 bg-surface text-ink placeholder:text-faint focus:border-green; }
+@utility label { @apply block text-[13px] font-semibold text-ink-3 mb-1.5; }
+@utility chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[13px] font-semibold whitespace-nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body, html { background: white; }
+  .card { box-shadow: none; border: 1px solid #ddd; }
+}
