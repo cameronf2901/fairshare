@@ -164,8 +164,10 @@ npm run preview    # serve the production build
 
 A calm, friendly shared workspace rather than an analytics dashboard: tasks and people first, numbers as supporting detail, at most one chart per screen, and one obvious action on every screen. The "Fresh air" palette (paper white, ink and greens) is defined in [`src/theme/tokens.ts`](src/theme/tokens.ts). Help actions use a warm red that's noticeable without being alarming. The visual style was inspired by the HomesAbove project.
 
-## Team
+## Team and Contributions
 
-Built at the Notion x Dublin AI Week Hackathon by:
+The original concept for FairShare was proposed by Cameron Finn during an AI hackathon.
 
-- _Add team members here_
+Cameron contributed to brainstorming and developing the prototype collaboratively, using Lovable and Claude as development tools.
+
+FairShare is a prototype rather than a fully fledged application.
