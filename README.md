@@ -166,8 +166,4 @@ A calm, friendly shared workspace rather than an analytics dashboard: tasks and 
 
 ## Team and Contributions
 
-The original concept for FairShare was proposed by Cameron Finn during an AI hackathon.
-
-Cameron contributed to brainstorming and developing the prototype collaboratively, using Lovable and Claude as development tools.
-
-FairShare is a prototype rather than a fully fledged application.
+FairShare was created collaboratively by our team during an AI hackathon. We developed the concept together and built this prototype using Lovable and Claude as development tools. FairShare is a prototype rather than a fully fledged application.
